@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { apiConfig } from "../config.js";
+import { apiConfig } from "../../config.js";
 
 function sendMetrics(_: Request, res: Response) {
   res.set("Content-Type", "text/html; charset=utf-8");
