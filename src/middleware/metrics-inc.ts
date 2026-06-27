@@ -7,15 +7,4 @@ function middlewareMetricsInc(_: Request, __: Response, next: NextFunction) {
   next();
 }
 
-function sendMetrics(_: Request, res: Response) {
-  res.send(`Hits: ${apiConfig.fileserverHits}`);
-}
-
-function resetMetrics(_: Request, res: Response) {
-  apiConfig.fileserverHits = 0;
-  res.send(
-    `Successfully reserted, filerServerHits: ${apiConfig.fileserverHits}`,
-  );
-}
-
-export { middlewareMetricsInc, sendMetrics, resetMetrics };
+export { middlewareMetricsInc };
