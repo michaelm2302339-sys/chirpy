@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { BadRequestError } from "../errors.js";
-import { createChirp } from "../../db/queries/chirps.js";
+import { createChirp, getChirps } from "../../db/queries/chirps.js";
 
 async function createChirpController(req: Request, res: Response) {
   type Parameters = {
@@ -24,6 +24,11 @@ async function createChirpController(req: Request, res: Response) {
   res.status(201).json(chirp);
 }
 
+async function getChirpsControllerr(_: Request, res: Response) {
+  const chirps = await getChirps();
+  res.status(200).json(chirps);
+}
+
 function getCleanedBody(body: string, badWords: string[]) {
   const words = body.split(" ");
 
@@ -39,4 +44,4 @@ function getCleanedBody(body: string, badWords: string[]) {
   return cleaned;
 }
 
-export { createChirpController };
+export { createChirpController, getChirpsControllerr };

@@ -6,4 +6,8 @@ async function createChirp(chirp: NewChirp) {
   return rows;
 }
 
-export { createChirp };
+async function getChirps() {
+  return await db.select().from(chirps).orderBy(chirps.createdAt);
+}
+
+export { createChirp, getChirps };

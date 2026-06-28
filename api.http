@@ -20,5 +20,22 @@ Content-Type: application/json
 
 {
   "body": "If you're committed enough, you can make any story work.",
-  "userId": "e67d87a5-3a8e-4526-b1a3-145e77bdce82"
+  "userId": "8c777816-2c73-47b3-b069-0fe3fa77eece"
 }
+
+
+###
+
+
+POST {{basURL}}/api/chirps
+Content-Type: application/json
+
+{
+  "body": "I once told a woman I was Kevin Costner, and it worked because I believed it.",
+  "userId": "8c777816-2c73-47b3-b069-0fe3fa77eece"
+}
+
+
+###
+
+GET {{basURL}}/api/chirps
