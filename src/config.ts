@@ -9,6 +9,7 @@ type APIConfig = {
   fileServerHits: number;
   port: number;
   platform: string;
+  jwtSeceret: string;
 };
 
 type DBConfig = {
@@ -35,6 +36,7 @@ export const config: Config = {
     fileServerHits: 0,
     port: Number(envOrThrow("PORT")),
     platform: envOrThrow("PLATFORM"),
+    jwtSeceret: envOrThrow("JWT_SECERET"),
   },
   db: {
     url: envOrThrow("DB_URL"),

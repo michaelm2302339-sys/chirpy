@@ -14,6 +14,16 @@ Content-Type: application/json
 
 ###
 
+POST {{basURL}}/api/users
+Content-Type: application/json
+
+{
+  "email": "mike@bettercall.com",
+  "password": "98765"
+}
+
+###
+
 POST {{basURL}}/api/login
 Content-Type: application/json
 
@@ -28,6 +38,26 @@ POST {{basURL}}/api/login
 Content-Type: application/json
 
 {
-  "email": "saul@bettercall.com",
-  "password": "000011112222"
+  "email": "mike@bettercall.com",
+  "password": "98765"
+}
+
+
+###
+POST {{basURL}}/api/chirps
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjaGlycHkiLCJzdWIiOiI5MGZhMWY4Yi0yZWU4LTQxMDUtOTg5OC1kMGVkYjdmM2QxYTciLCJpYXQiOjE3ODI2NjQxNTYsImV4cCI6MTc4MjY2NDIxNn0.5yHskHQyJhWsg7RqkKhxLLVbBFOzqiHr-soe08O8RPA
+
+{
+  "body": "Clearly his taste in women is the same as his taste in lawyers: only the very best... with just a right amount of dirty!"
+}
+
+
+###
+POST {{basURL}}/api/chirps
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjaGlycHkiLCJzdWIiOiIwMDAzMDI5OS01ZGQyLTRkN2MtODMxMS04NmEwOWIwNmMwYjEiLCJpYXQiOjE3ODI2NjQwMzYsImV4cCI6MTc4MjY2NDA5Nn0.0j_WA3AULwhW0NH4a_8unDE-pXK7o1UN97EYsYN0OwM
+
+{
+  "body": "No more half-measures."
 }

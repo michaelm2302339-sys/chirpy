@@ -1,26 +1,30 @@
 import { Request, Response } from "express";
 import { BadRequestError, NotFoundError } from "../errors.js";
 import { createChirp, getChirps, getChirp } from "../../db/queries/chirps.js";
+import { getBearerToken, validateJWT } from "../auth.js";
+import { config } from "../../config.js";
 
 async function createChirpController(req: Request, res: Response) {
   type Parameters = {
     body: string;
-    userId: string;
   };
 
   const params: Parameters = req.body;
   const maxChirpLength = 140;
-  if (!params.body || !params.userId) {
-    throw new BadRequestError("JSON object missing body or userId");
+  if (!params.body) {
+    throw new BadRequestError("JSON object missing body");
   }
 
   if (params.body.length > maxChirpLength) {
     throw new BadRequestError("Chirp is too long. Max length is 140");
   }
 
+  const token = getBearerToken(req);
+  const userId = validateJWT(token, config.api.jwtSeceret);
+
   const badWords = ["kerfuffle", "sharbert", "fornax"];
   const cleaned = getCleanedBody(params.body, badWords);
-  const chirp = await createChirp({ body: cleaned, userId: params.userId });
+  const chirp = await createChirp({ body: cleaned, userId: userId });
   res.status(201).json(chirp);
 }
 
