@@ -8,34 +8,26 @@ POST {{basURL}}/api/users
 Content-Type: application/json
 
 {
-  "email": "saul@bettercall.com"
+  "email": "saul@bettercall.com",
+  "password": "123456"
 }
-
 
 ###
 
-
-POST {{basURL}}/api/chirps
+POST {{basURL}}/api/login
 Content-Type: application/json
 
 {
-  "body": "If you're committed enough, you can make any story work.",
-  "userId": "8c777816-2c73-47b3-b069-0fe3fa77eece"
+  "email": "saul@bettercall.com",
+  "password": "123456"
 }
-
 
 ###
 
-
-POST {{basURL}}/api/chirps
+POST {{basURL}}/api/login
 Content-Type: application/json
 
 {
-  "body": "I once told a woman I was Kevin Costner, and it worked because I believed it.",
-  "userId": "8c777816-2c73-47b3-b069-0fe3fa77eece"
+  "email": "saul@bettercall.com",
+  "password": "000011112222"
 }
-
-
-###
-
-GET {{basURL}}/api/chirps

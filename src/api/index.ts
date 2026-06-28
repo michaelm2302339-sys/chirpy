@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import { usersRouter } from "./routes/users.js";
 import { chirpsRouter } from "./routes/chirps.js";
+import { loginController } from "./controllers/login-controller.js";
 
 const apiRouter = express.Router();
 
@@ -11,5 +12,6 @@ apiRouter.get("/healthz", (_: Request, res: Response) => {
 
 apiRouter.use("/users", usersRouter);
 apiRouter.use("/chirps", chirpsRouter);
+apiRouter.use("/login", loginController);
 
 export { apiRouter };

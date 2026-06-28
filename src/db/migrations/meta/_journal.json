@@ -15,6 +15,13 @@
       "when": 1782641883991,
       "tag": "0001_right_bushwacker",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1782650387469,
+      "tag": "0002_conscious_bill_hollister",
+      "breakpoints": true
     }
   ]
 }
