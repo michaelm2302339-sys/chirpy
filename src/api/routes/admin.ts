@@ -1,8 +1,5 @@
 import express, { Request, Response, NextFunction } from "express";
-import {
-  sendMetrics,
-  resetMetrics,
-} from "../api/controllers/admin-controller.js";
+import { sendMetrics, resetMetrics } from "../controllers/admin-controller.js";
 
 const adminRouter = express.Router();
 

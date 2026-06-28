@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 
-function validateChirp(req: Request, res: Response) {
+async function validateChirp(req: Request, res: Response) {
   type parameters = {
     body: string;
   };
@@ -9,7 +9,7 @@ function validateChirp(req: Request, res: Response) {
 
   const maxChirpLength = 140;
   if (params.body.length > maxChirpLength) {
-    return res.status(400).json({ error: "Chirp is too long" });
+    throw new Error("Chirp is too long");
   }
 
   const words = params.body.split(" ");

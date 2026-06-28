@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { apiConfig } from "../../config.js";
 
-function sendMetrics(_: Request, res: Response) {
+async function sendMetrics(_: Request, res: Response) {
   res.set("Content-Type", "text/html; charset=utf-8");
   res.send(`
 	<html>
@@ -13,7 +13,7 @@ function sendMetrics(_: Request, res: Response) {
 `);
 }
 
-function resetMetrics(_: Request, res: Response) {
+async function resetMetrics(_: Request, res: Response) {
   apiConfig.fileserverHits = 0;
   res.send(
     `Successfully reserted, filerServerHits: ${apiConfig.fileserverHits}`,
