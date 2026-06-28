@@ -1,21 +1,32 @@
 import { Request, Response } from "express";
 import { BadRequestError } from "../errors.js";
+import { createChirp } from "../../db/queries/chirps.js";
 
-async function validateChirp(req: Request, res: Response) {
-  type parameters = {
+async function createChirpController(req: Request, res: Response) {
+  type Parameters = {
     body: string;
+    userId: string;
   };
 
-  const params: parameters = req.body;
-
+  const params: Parameters = req.body;
   const maxChirpLength = 140;
+  if (!params.body || !params.userId) {
+    throw new BadRequestError("JSON object missing body or userId");
+  }
+
   if (params.body.length > maxChirpLength) {
     throw new BadRequestError("Chirp is too long. Max length is 140");
   }
 
-  const words = params.body.split(" ");
-
   const badWords = ["kerfuffle", "sharbert", "fornax"];
+  const cleaned = getCleanedBody(params.body, badWords);
+  const chirp = await createChirp({ body: cleaned, userId: params.userId });
+  res.status(201).json(chirp);
+}
+
+function getCleanedBody(body: string, badWords: string[]) {
+  const words = body.split(" ");
+
   for (let i = 0; i < words.length; i++) {
     const word = words[i];
     const loweredWord = word.toLowerCase();
@@ -25,7 +36,7 @@ async function validateChirp(req: Request, res: Response) {
   }
 
   const cleaned = words.join(" ");
-  res.status(200).json({ cleanedBody: cleaned });
+  return cleaned;
 }
 
-export { validateChirp };
+export { createChirpController };

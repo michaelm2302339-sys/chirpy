@@ -1,4 +1,4 @@
-import { pgTable, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+import { pgTable, timestamp, uuid, varchar, text } from "drizzle-orm/pg-core";
 
 const users = pgTable("users", {
   id: uuid("id").primaryKey().notNull().defaultRandom(),
@@ -13,5 +13,20 @@ const users = pgTable("users", {
 
 type NewUser = typeof users.$inferInsert;
 
-export { users };
-export type { NewUser };
+const chirps = pgTable("chirps", {
+  id: uuid("id").primaryKey().notNull().defaultRandom(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at")
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+  body: text("body").notNull(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+});
+
+type NewChirp = typeof chirps.$inferInsert;
+
+export { users, chirps };
+export type { NewUser, NewChirp };

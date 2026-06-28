@@ -8,14 +8,17 @@ POST {{basURL}}/api/users
 Content-Type: application/json
 
 {
-  "email": "mloneusk@example.co"
+  "email": "saul@bettercall.com"
 }
+
 
 ###
 
-POST {{basURL}}/api/users
+
+POST {{basURL}}/api/chirps
 Content-Type: application/json
 
 {
-  "email": "dackjorsey@example.co"
+  "body": "If you're committed enough, you can make any story work.",
+  "userId": "e67d87a5-3a8e-4526-b1a3-145e77bdce82"
 }
