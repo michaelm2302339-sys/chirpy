@@ -2,9 +2,9 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
 import * as schema from "./schema.js";
-import { apiConfig } from "../config.js";
+import { config } from "../config.js";
 
-const conn = postgres(apiConfig.dbURL);
+const conn = postgres(config.db.url);
 const db = drizzle(conn, { schema });
 
 export { db };
