@@ -1,9 +1,10 @@
 import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import type { JwtPayload } from "jsonwebtoken";
+import { randomBytes } from "node:crypto";
+
 import { Request } from "express";
 import { BadRequestError } from "./errors.js";
-
 import { UserNotAuthenticatedError } from "./errors.js";
 
 type PayLoad = Pick<JwtPayload, "iss" | "sub" | "iat" | "exp">;
@@ -78,6 +79,11 @@ function extractBearerToken(header: string) {
   return splitAuth[1];
 }
 
+function makeRefreshToken() {
+  const token = randomBytes(32).toString("hex");
+  return token;
+}
+
 export {
   hashPassword,
   checkPasswordHash,
@@ -85,4 +91,5 @@ export {
   validateJWT,
   getBearerToken,
   extractBearerToken,
+  makeRefreshToken,
 };
