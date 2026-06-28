@@ -1,5 +1,6 @@
 import express, { Request, Response } from "express";
 import { validateChirp } from "./controllers/chirps-controller.js";
+import { usersRouter } from "./routes/users.js";
 
 const apiRouter = express.Router();
 
@@ -9,5 +10,6 @@ apiRouter.get("/healthz", (_: Request, res: Response) => {
 });
 
 apiRouter.post("/validate_chirp", validateChirp);
+apiRouter.use("/users", usersRouter);
 
 export { apiRouter };
