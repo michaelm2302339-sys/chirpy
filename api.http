@@ -18,46 +18,44 @@ POST {{basURL}}/api/users
 Content-Type: application/json
 
 {
-  "email": "mike@bettercall.com",
-  "password": "98765"
-}
-
-###
-
-POST {{basURL}}/api/login
-Content-Type: application/json
-
-{
-  "email": "saul@bettercall.com",
+  "email": "walt@breakingbad.com",
   "password": "123456"
 }
 
 ###
-
 POST {{basURL}}/api/login
 Content-Type: application/json
 
 {
-  "email": "mike@bettercall.com",
-  "password": "98765"
+  "email": "walt@breakingbad.com",
+  "password": "123456"
 }
 
-
 ###
-POST {{basURL}}/api/chirps
+PUT {{basURL}}/api/users
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjaGlycHkiLCJzdWIiOiI5MGZhMWY4Yi0yZWU4LTQxMDUtOTg5OC1kMGVkYjdmM2QxYTciLCJpYXQiOjE3ODI2NjQxNTYsImV4cCI6MTc4MjY2NDIxNn0.5yHskHQyJhWsg7RqkKhxLLVbBFOzqiHr-soe08O8RPA
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjaGlycHkiLCJzdWIiOiJkMjVjMmVmNy1jMDhkLTRiOTgtYWZiOC05MDY4M2I3M2JkMTciLCJpYXQiOjE3ODI3MjY4MzgsImV4cCI6MTc4MjcyNjg5OH0.vnsYuovE5Q3-rKZ37TzM3s-TTb3zvWyXQDqEvXM1YmU
 
 {
-  "body": "Clearly his taste in women is the same as his taste in lawyers: only the very best... with just a right amount of dirty!"
+  "email": "walter@breakingbad.com",
+  "password": "losPollosHermanos"
 }
 
-
 ###
-POST {{basURL}}/api/chirps
+PUT {{basURL}}/api/users
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjaGlycHkiLCJzdWIiOiIwMDAzMDI5OS01ZGQyLTRkN2MtODMxMS04NmEwOWIwNmMwYjEiLCJpYXQiOjE3ODI2NjQwMzYsImV4cCI6MTc4MjY2NDA5Nn0.0j_WA3AULwhW0NH4a_8unDE-pXK7o1UN97EYsYN0OwM
 
 {
-  "body": "No more half-measures."
+  "email": "walter@breakingbad.com",
+  "password": "j3ssePinkM@nCantCook"
+}
+
+###
+PUT {{basURL}}/api/users
+Content-Type: application/json
+Authorization: Bearer badToken
+
+{
+  "email": "walter@breakingbad.com",
+  "password": "j3ssePinkM@nCantCook"
 }

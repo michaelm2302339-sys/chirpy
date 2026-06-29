@@ -20,4 +20,14 @@ async function getUserByEmail(email: string) {
   return result;
 }
 
-export { createUser, deleteAllUsers, getUserByEmail };
+async function updateUser(id: string, email: string, hashedPassword: string) {
+  const [result] = await db
+    .update(users)
+    .set({ email: email, hashedPassword: hashedPassword })
+    .where(eq(users.id, id))
+    .returning();
+
+  return result;
+}
+
+export { createUser, deleteAllUsers, getUserByEmail, updateUser };

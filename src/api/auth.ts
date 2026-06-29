@@ -65,7 +65,7 @@ function validateJWT(token: string, secret: string): string {
 function getBearerToken(req: Request) {
   const authHeader = req.get("Authorization");
   if (!authHeader) {
-    throw new BadRequestError("Malformed authorization header");
+    throw new UserNotAuthenticatedError("Malformed authorization header");
   }
 
   return extractBearerToken(authHeader);

@@ -1,7 +1,8 @@
 import { Request, Response } from "express";
-import { BadRequestError } from "../errors.js";
-import { createUser } from "../../db/queries/users.js";
-import { hashPassword } from "../auth.js";
+import { BadRequestError, NotFoundError } from "../errors.js";
+import { createUser, updateUser } from "../../db/queries/users.js";
+import { hashPassword, getBearerToken, validateJWT } from "../auth.js";
+import { config } from "../../config.js";
 
 import type { NewUser } from "../../db/schema.js";
 
@@ -34,5 +35,24 @@ async function createUserController(req: Request, res: Response) {
   } satisfies UserResponse);
 }
 
-export { createUserController };
+async function updateEmailAndPassword(req: Request, res: Response) {
+  const { password, email } = req.body;
+  if (!password || !email) {
+    throw new BadRequestError("Missing new password or email");
+  }
+
+  const accessToken = getBearerToken(req);
+  const subject = validateJWT(accessToken, config.api.jwtSeceret);
+  const hashedPassword = await hashPassword(password);
+  const user = await updateUser(subject, email, hashedPassword);
+
+  res.status(200).json({
+    id: user.id,
+    email: user.email,
+    createdAt: user.createdAt,
+    updatedAt: user.updatedAt,
+  } as UserResponse);
+}
+
+export { createUserController, updateEmailAndPassword };
 export type { UserResponse };
