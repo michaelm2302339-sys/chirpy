@@ -16,4 +16,9 @@ async function getChirp(id: string) {
   return result;
 }
 
-export { createChirp, getChirps, getChirp };
+async function deleteChirp(id: string) {
+  const result = await db.delete(chirps).where(eq(chirps.id, id)).returning();
+  return result.length > 0;
+}
+
+export { createChirp, getChirps, getChirp, deleteChirp };

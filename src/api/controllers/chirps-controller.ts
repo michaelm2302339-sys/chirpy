@@ -1,6 +1,15 @@
 import { Request, Response } from "express";
-import { BadRequestError, NotFoundError } from "../errors.js";
-import { createChirp, getChirps, getChirp } from "../../db/queries/chirps.js";
+import {
+  BadRequestError,
+  NotFoundError,
+  UserForbiddenError,
+} from "../errors.js";
+import {
+  createChirp,
+  getChirps,
+  getChirp,
+  deleteChirp,
+} from "../../db/queries/chirps.js";
 import { getBearerToken, validateJWT } from "../auth.js";
 import { config } from "../../config.js";
 
@@ -62,4 +71,32 @@ function getCleanedBody(body: string, badWords: string[]) {
   return cleaned;
 }
 
-export { createChirpController, getChirpsController, getChirpController };
+async function deleteChirpController(req: Request, res: Response) {
+  const { chirpId } = req.params;
+  if (typeof chirpId !== "string") {
+    throw new BadRequestError("Inavlid Chirp ID");
+  }
+  const token = getBearerToken(req);
+  const userId = validateJWT(token, config.api.jwtSeceret);
+  const chirp = await getChirp(chirpId);
+  if (!chirp) {
+    throw new NotFoundError(`Chirp with the chirpID of ${chirpId} not found`);
+  }
+  if (chirp.userId !== userId) {
+    throw new UserForbiddenError("You are not allowed to delete that chirp");
+  }
+
+  const deleted = await deleteChirp(chirp.id);
+  if (!deleted) {
+    throw new Error(`Failed to delete chirp with id of ${chirp.id}`);
+  }
+
+  res.status(204).send();
+}
+
+export {
+  createChirpController,
+  getChirpsController,
+  getChirpController,
+  deleteChirpController,
+};
