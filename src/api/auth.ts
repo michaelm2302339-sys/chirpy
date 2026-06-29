@@ -84,6 +84,19 @@ function makeRefreshToken() {
   return token;
 }
 
+function getAPIKey(req: Request) {
+  const authHeader = req.get("Authorization");
+  if (!authHeader) {
+    throw new UserNotAuthenticatedError("Malformed authorization header");
+  }
+  const splitAuth = authHeader.split(" ");
+  if (splitAuth.length < 2 || splitAuth[0] !== "ApiKey") {
+    throw new BadRequestError("Malformed authorization header");
+  }
+
+  return splitAuth[1];
+}
+
 export {
   hashPassword,
   checkPasswordHash,
@@ -92,4 +105,5 @@ export {
   getBearerToken,
   extractBearerToken,
   makeRefreshToken,
+  getAPIKey,
 };

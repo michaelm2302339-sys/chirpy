@@ -10,6 +10,7 @@ type APIConfig = {
   port: number;
   platform: string;
   jwtSeceret: string;
+  polkaKey: string;
 };
 
 type DBConfig = {
@@ -37,6 +38,7 @@ export const config: Config = {
     port: Number(envOrThrow("PORT")),
     platform: envOrThrow("PLATFORM"),
     jwtSeceret: envOrThrow("JWT_SECERET"),
+    polkaKey: envOrThrow("POLKA_KEY"),
   },
   db: {
     url: envOrThrow("DB_URL"),
