@@ -2,15 +2,6 @@
 
 POST {{basURL}}/admin/reset
 
-###
-
-POST {{basURL}}/api/users
-Content-Type: application/json
-
-{
-  "email": "saul@bettercall.com",
-  "password": "123456"
-}
 
 ###
 
@@ -20,6 +11,31 @@ Content-Type: application/json
 {
   "email": "walt@breakingbad.com",
   "password": "123456"
+}
+
+###
+
+POST {{basURL}}/api/polka/webhooks
+Content-Type: application/json
+
+{
+  "data": {
+    "userId": "22cb1f1c-b57d-48ad-997e-70733fbe0bbb"
+  },
+  "event": "user.payment_failed"
+}
+
+
+###
+
+POST {{basURL}}/api/polka/webhooks
+Content-Type: application/json
+
+{
+  "data": {
+    "userId": "22cb1f1c-b57d-48ad-997e-70733fbe0bbb"
+  },
+  "event": "user.upgraded"
 }
 
 ###

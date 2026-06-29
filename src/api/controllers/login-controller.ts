@@ -53,6 +53,7 @@ async function loginController(req: Request, res: Response) {
     createdAt: user.createdAt,
     token: accessToken,
     refreshToken: refreshToken,
+    isChirpyRed: user.isChirpyRed,
   } satisfies LoginResponse);
 }
 

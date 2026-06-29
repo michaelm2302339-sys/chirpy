@@ -6,6 +6,7 @@ import {
   handlerRefresh,
   handlerRevoke,
 } from "./controllers/refresh-token-controllers.js";
+import { upgradeToChirpyRed } from "./controllers/webhooks-controller.js";
 
 const apiRouter = express.Router();
 
@@ -19,5 +20,6 @@ apiRouter.use("/chirps", chirpsRouter);
 apiRouter.use("/login", loginController);
 apiRouter.post("/refresh", handlerRefresh);
 apiRouter.post("/revoke", handlerRevoke);
+apiRouter.post("/polka/webhooks", upgradeToChirpyRed);
 
 export { apiRouter };
