@@ -37,8 +37,26 @@ async function createChirpController(req: Request, res: Response) {
   res.status(201).json(chirp);
 }
 
-async function getChirpsController(_: Request, res: Response) {
-  const chirps = await getChirps();
+async function getChirpsController(req: Request, res: Response) {
+  let authorId = "";
+  let authorIdQuery = req.query.authorId;
+  if (typeof authorIdQuery === "string") {
+    authorId = authorIdQuery;
+  }
+
+  const chirps = await getChirps(authorId);
+  let sortDirection = "asc";
+  let sortDirectionParam = req.query.sort;
+  if (sortDirectionParam === "desc") {
+    sortDirection = "desc";
+  }
+
+  chirps.sort((a, b) =>
+    sortDirection === "asc"
+      ? a.createdAt.getTime() - b.createdAt.getTime()
+      : b.createdAt.getTime() - a.createdAt.getTime(),
+  );
+
   res.status(200).json(chirps);
 }
 
